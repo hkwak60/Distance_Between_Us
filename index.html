@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Distance Between Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 로그인 -->
+  <section id="login" class="login" hidden>
+    <div class="login-card">
+      <h1 class="brand">Distance<br>Between Us</h1>
+      <p class="muted">우리만 아는 코드를 입력하세요</p>
+      <form id="login-form">
+        <input id="code-input" type="password" autocomplete="current-password" placeholder="비밀 코드" required>
+        <button type="submit" class="btn primary">들어가기</button>
+      </form>
+      <p id="login-error" class="error" hidden></p>
+    </div>
+  </section>
+
+  <!-- 메인 -->
+  <div id="app" hidden>
+    <header class="top">
+      <h1 class="brand small">Distance Between Us</h1>
+      <div id="streaks" class="streaks"></div>
+      <button id="logout" class="btn ghost" title="로그아웃">나가기</button>
+    </header>
+
+    <main class="layout">
+      <aside class="side">
+        <!-- 기록 쓰기 -->
+        <section class="card">
+          <h2 id="form-title">오늘 한 일</h2>
+          <form id="entry-form">
+            <div class="row">
+              <input id="f-date" type="date" required>
+              <select id="f-category"></select>
+            </div>
+            <textarea id="f-content" rows="5" placeholder="오늘 뭐 했어? 배운 것, 한 일, 느낀 점…" required></textarea>
+            <div class="row end">
+              <button type="button" id="f-cancel" class="btn ghost" hidden>취소</button>
+              <button type="submit" id="f-submit" class="btn primary">기록하기</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 달력 -->
+        <section class="card">
+          <div class="cal-head">
+            <button id="cal-prev" class="btn icon" aria-label="이전 달">‹</button>
+            <h2 id="cal-title"></h2>
+            <button id="cal-next" class="btn icon" aria-label="다음 달">›</button>
+          </div>
+          <div id="calendar" class="calendar"></div>
+          <div id="cal-legend" class="legend"></div>
+        </section>
+      </aside>
+
+      <section class="feed">
+        <div class="filters">
+          <div id="f-people" class="chips"></div>
+          <select id="f-cat-filter"><option value="">모든 카테고리</option></select>
+          <input id="f-search" type="search" placeholder="검색">
+        </div>
+        <div id="timeline"></div>
+        <p id="empty" class="muted center" hidden>아직 기록이 없어요.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
